@@ -12,7 +12,7 @@ combinators = {
 function chr(v)
 	return string.char(v)
 end
-function ascii(c)
+function ord(c)
 	return string.byte(c, 1)
 end
 
@@ -21,16 +21,16 @@ function combinator(c)
 end
 
 function parameter(c)
-	return c:byte(1) - ascii("A")
+	return c:byte(1) - ord("A")
 end
 
 function format_string_arrows(str, ...arrows)
 	local line2 = {}
 	for i = 1,#str do 
-		line2[i] = ascii(" ")
+		line2[i] = ord(" ")
 	end
 	for i,v in ipairs(arrows) do
-		line2[v] = ascii("^")
+		line2[v] = ord("^")
 	end
 	return str.."\n"..string.char(table.unpack(line2))
 end
@@ -52,7 +52,7 @@ local function do_parse(str, i)
 		elseif c:match("[sdxqcz]") then
 			print(format_string_arrows(str, i))
 			print("combinator("..c..")")
-			table.insert(tree, combinator(c))
+			table.insert(tree, c)
 		elseif c:match("[A-Z]") then
 			print(format_string_arrows(str, i))
 			print("parameter("..c..") => "..parameter(c))
@@ -74,3 +74,4 @@ function parse(str)
 	end
 	return tree
 end
+
